@@ -1,0 +1,159 @@
+/* Variables de colores */
+:root {
+    --color-primario-oscuro: #1a1b26;
+    --color-secundario-oscuro: #24283b;
+    --color-acento-morado: #7c3aed;
+    --color-acento-azul: #3b82f6;
+    --color-acento-verde: #10b981;
+    --color-texto-claro: #f8fafc;
+    --color-borde: #374151;
+    --color-fondo: #1a1b26;
+}
+
+/* Configuración del tema oscuro */
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--color-primario-oscuro);
+    --bs-body-color: var(--color-texto-claro);
+}
+
+/* Estilos generales */
+.contenedor-principal {
+    background: var(--color-fondo);
+    min-height: 100vh;
+}
+
+/* Barra de navegación */
+.barra-navegacion {
+    background: var(--color-secundario-oscuro) !important;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+/* Tarjetas principales */
+.tarjeta-conversor {
+    background: var(--color-secundario-oscuro);
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.tarjeta-resultado {
+    background: var(--color-secundario-oscuro);
+    border: 1px solid var(--color-acento-morado);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-resultado:hover {
+    border-color: var(--color-acento-azul);
+    transform: translateY(-2px);
+}
+
+.tarjeta-integrante {
+    background: var(--color-secundario-oscuro);
+    border: 1px solid var(--color-borde);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.tarjeta-integrante:hover {
+    border-color: var(--color-acento-morado);
+    transform: translateY(-2px);
+}
+
+/* Iconos del sistema */
+.icono-sistema {
+    font-size: 1.5rem;
+    color: var(--color-acento-morado);
+    margin-bottom: 10px;
+}
+
+/* Valores de resultado */
+.valor-resultado {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    color: var(--color-acento-azul);
+}
+
+/* Campos de entrada */
+.entrada-personalizada {
+    background: var(--color-primario-oscuro);
+    border: 1px solid var(--color-borde);
+    color: var(--color-texto-claro);
+    font-family: 'Courier New', monospace;
+}
+
+.entrada-personalizada:focus {
+    background: var(--color-primario-oscuro);
+    border-color: var(--color-acento-morado);
+    color: var(--color-texto-claro);
+    box-shadow: 0 0 0 0.2rem rgba(124, 58, 237, 0.25);
+}
+
+/* Botones */
+.boton-convertir {
+    background: linear-gradient(135deg, var(--color-acento-morado), var(--color-acento-azul));
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.boton-convertir:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    color: white;
+}
+
+/* Estados de la aplicación */
+.tarjeta-error {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+
+.tarjeta-exito {
+    background: linear-gradient(135deg, var(--color-acento-verde), #059669);
+    border: none;
+    color: white;
+    border-radius: 8px;
+}
+
+/* Integrantes */
+.lista-integrantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.integrante-item {
+    background: var(--color-primario-oscuro);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--color-acento-azul);
+    transition: all 0.3s ease;
+}
+
+.integrante-item:hover {
+    border-left-color: var(--color-acento-morado);
+    transform: translateX(5px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lista-integrantes {
+        grid-template-columns: 1fr;
+    }
+    
+    .valor-resultado {
+        font-size: 1.2rem;
+    }
+    
+    .tarjeta-conversor {
+        margin: 10px;
+        padding: 20px !important;
+    }
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Numeros Binarios - Arquitectura de Computadoras</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    <!-- Barra de Navegación -->
+    <nav class="navbar navbar-expand-lg barra-navegacion sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                <i class="fas fa-laptop-code me-2" style="color: var(--color-acento-morado);"></i>
+                Conversor de Sistemas Numéricos
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Enlace GitHub -->
+                <a href="https://github.com/juuzouMOROW" class="btn btn-outline-light btn-sm">
+                    <i class="fab fa-github me-1"></i> Repositorio
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="contenedor-principal">
+        <div class="container py-5">
+            <!-- Encabezado -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center">
+                    <h1 class="display-5 fw-bold mb-3">
+                        Conversor de Sistemas Numéricos
+                    </h1>
+                    <p class="lead text-muted">
+                        Arquitectura de Computadoras - Tarea 1 Tercer Parcial
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sección del Conversor -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="tarjeta-conversor p-4 p-md-5">
+                        <!-- Formulario de Entrada -->
+                        <form method="post" id="formularioConversion">
+                            {% csrf_token %}
+                            
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold mb-3">
+                                    <i class="fas fa-binary me-2"></i>Ingrese Número Binario
+                                </label>
+                                <div class="input-group">
+                                    {{ form.numero_binario }}
+                                </div>
+                                {% if form.numero_binario.errors %}
+                                    <div class="tarjeta-error p-3 mt-3">
+                                        <i class="fas fa-exclamation-circle me-2"></i>
+                                        {% for error in form.numero_binario.errors %}
+                                            {{ error }}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <button type="submit" class="boton-convertir w-100 py-3 fw-semibold">
+                                <i class="fas fa-sync-alt me-2"></i>Convertir
+                            </button>
+                        </form>
+
+                        <!-- Mensaje de Éxito -->
+                        {% if mensaje_exito %}
+                            <div class="tarjeta-exito p-3 mt-4">
+                                <i class="fas fa-check-circle me-2"></i>
+                                {{ mensaje_exito }}
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Resultados -->
+            {% if resultados %}
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-8">
+                    <div class="tarjeta-conversor p-4 p-md-5">
+                        <h4 class="text-center mb-4 fw-semibold">
+                            <i class="fas fa-chart-bar me-2"></i>Resultados de la Conversión
+                        </h4>
+                        
+                        <div class="row g-4">
+                            <!-- Decimal -->
+                            <div class="col-md-4">
+                                <div class="tarjeta-resultado p-4 text-center h-100">
+                                    <div class="icono-sistema">
+                                        <i class="fas fa-hashtag"></i>
+                                    </div>
+                                    <h5 class="fw-semibold mb-3">Decimal</h5>
+                                    <div class="valor-resultado">{{ resultados.decimal }}</div>
+                                    <small class="text-muted">Base 10</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Octal -->
+                            <div class="col-md-4">
+                                <div class="tarjeta-resultado p-4 text-center h-100">
+                                    <div class="icono-sistema">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <h5 class="fw-semibold mb-3">Octal</h5>
+                                    <div class="valor-resultado">{{ resultados.octal }}</div>
+                                    <small class="text-muted">Base 8</small>
+                                </div>
+                            </div>
+                            
+                            <!-- Hexadecimal -->
+                            <div class="col-md-4">
+                                <div class="tarjeta-resultado p-4 text-center h-100">
+                                    <div class="icono-sistema">
+                                        <i class="fas fa-superscript"></i>
+                                    </div>
+                                    <h5 class="fw-semibold mb-3">Hexadecimal</h5>
+                                    <div class="valor-resultado">{{ resultados.hexadecimal }}</div>
+                                    <small class="text-muted">Base 16</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resumen Detallado -->
+                        <div class="tarjeta-resultado p-4 mt-4">
+                            <h5 class="fw-semibold mb-3 text-center">
+                                <i class="fas fa-list-alt me-2"></i>Resumen Detallado
+                            </h5>
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-3">
+                                    <div class="fw-bold text-muted">Binario</div>
+                                    <div class="valor-resultado small">{{ numero_binario }}₂</div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fw-bold text-muted">Decimal</div>
+                                    <div class="valor-resultado small">{{ resultados.decimal }}₁₀</div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fw-bold text-muted">Octal</div>
+                                    <div class="valor-resultado small">{{ resultados.octal }}₈</div>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="fw-bold text-muted">Hexadecimal</div>
+                                    <div class="valor-resultado small">{{ resultados.hexadecimal }}₁₆</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Sección de Integrantes -->
+            <div class="row justify-content-center mt-4">
+                <div class="col-lg-8">
+                    <div class="tarjeta-conversor p-4">
+                        <h4 class="text-center mb-4 fw-semibold">
+                            <i class="fas fa-users me-2"></i>Integrantes - Grupo 3
+                        </h4>
+                        
+                        <div class="lista-integrantes">
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Ingris Gissell Samayoa (202310010702)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Hadith Gissel Reyes Sierra (202310110397)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Yudith Skarlet Rodríguez Mejia (201330060004)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Roberto Carlos Morales Ordóñez (202310110239)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Héctor David Bonilla Osorto (202320110097)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i> Rony Josué Caballero Pineda (201810080073)
+                            </div>
+                            <div class="integrante-item">
+                                <i class="fas fa-user me-2"></i>Manuel Enrique Castro (202130010208)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Agregar clases personalizadas al campo de entrada
+        document.addEventListener('DOMContentLoaded', function() {
+            const entrada = document.getElementById('id_numero_binario');
+            if (entrada) {
+                entrada.className = 'form-control entrada-personalizada py-3';
+                entrada.placeholder = 'Ingrese solo 0s y 1s (ej: 101010)';
+            }
+        });
+
+        // Animación de envío del formulario
+        document.getElementById('formularioConversion').addEventListener('submit', function() {
+            const boton = this.querySelector('button[type="submit"]');
+            boton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Convirtiendo...';
+            boton.disabled = true;
+        });
+    </script>
+</body>
+</html>
